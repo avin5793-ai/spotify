@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-spotify-logo"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="nav-item active">
+                    <i class="ph-fill ph-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </nav>
+
+            <div class="library">
+                <div class="library-header">
+                    <div class="library-title">
+                        <i class="ph ph-books"></i>
+                        <span>Your Library</span>
+                    </div>
+                    <button class="icon-btn"><i class="ph ph-plus"></i></button>
+                </div>
+                <div class="library-content">
+                    <div class="playlist-card">
+                        <div class="playlist-img gradient-1"></div>
+                        <div class="playlist-info">
+                            <h4>Liked Songs</h4>
+                            <p>Playlist • 4 songs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-view" id="mainView">
+            <header class="top-bar" id="topBar">
+                <div class="nav-arrows">
+                    <button class="icon-btn nav-btn"><i class="ph ph-caret-left"></i></button>
+                    <button class="icon-btn nav-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-outline">Explore Premium</button>
+                    <button class="btn btn-filled"><i class="ph ph-download-simple"></i> Install App</button>
+                    <button class="profile-btn"><i class="ph-fill ph-user"></i></button>
+                </div>
+            </header>
+            
+            <div class="content-scroll" id="contentScroll">
+                <div class="content-wrapper">
+                    <!-- Welcome Section -->
+                    <div class="welcome-section">
+                        <h2 id="greeting">Good evening</h2>
+                        <div class="quick-play-grid" id="quickPlayGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Made for You Section -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Made For You</h2>
+                            <a href="#">Show all</a>
+                        </div>
+                        <div class="cards-grid" id="songsGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="bottom-spacer"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <div class="player-bar">
+        <!-- Now Playing -->
+        <div class="now-playing" id="nowPlaying">
+            <div class="np-img" id="npImg"></div>
+            <div class="np-info">
+                <h4 id="npTitle">Select a track</h4>
+                <p id="npArtist">-</p>
+            </div>
+            <button class="icon-btn np-like" id="likeBtn"><i class="ph ph-heart"></i></button>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="icon-btn" title="Enable shuffle"><i class="ph ph-shuffle"></i></button>
+                <button class="icon-btn" id="prevBtn"><i class="ph-fill ph-skip-back"></i></button>
+                <button class="play-btn" id="playBtn"><i class="ph-fill ph-play"></i></button>
+                <button class="icon-btn" id="nextBtn"><i class="ph-fill ph-skip-forward"></i></button>
+                <button class="icon-btn" title="Enable repeat"><i class="ph ph-repeat"></i></button>
+            </div>
+            <div class="playback-bar">
+                <span class="time" id="currentTime">0:00</span>
+                <div class="progress-bar-container" id="progressBarContainer">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                    <div class="progress-bar-thumb" id="progressBarThumb"></div>
+                </div>
+                <span class="time" id="durationTime">0:00</span>
+            </div>
+        </div>
+
+        <!-- Extra Controls -->
+        <div class="extra-controls">
+            <button class="icon-btn"><i class="ph ph-microphone-stage"></i></button>
+            <button class="icon-btn"><i class="ph ph-queue"></i></button>
+            <button class="icon-btn"><i class="ph ph-speaker-hifi"></i></button>
+            <div class="volume-control">
+                <i class="ph ph-speaker-high" id="volumeIcon"></i>
+                <div class="volume-bar-container" id="volumeBarContainer">
+                    <div class="volume-bar-fill" id="volumeBarFill" style="width: 100%;"></div>
+                    <div class="volume-bar-thumb" id="volumeBarThumb"></div>
+                </div>
+            </div>
+            <button class="icon-btn"><i class="ph ph-arrows-out-simple"></i></button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
